@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile — ExamCook</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-brand">
+        <a href="../index.html"><img src="../assets/images/logo-white.svg" alt="ExamCook"></a>
+        <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close sidebar"><i data-lucide="x"></i></button>
+      </div>
+      <div class="sidebar-section-label">Overview</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+        <a href="mock-tests.html" class="sidebar-link"><i data-lucide="file-check-2"></i> Mock Tests <span class="link-pill">10</span></a>
+        <a href="pyq.html" class="sidebar-link"><i data-lucide="history"></i> PYQs</a>
+        <a href="daily-practice.html" class="sidebar-link"><i data-lucide="flame"></i> Daily Practice</a>
+        <a href="study-material.html" class="sidebar-link"><i data-lucide="book-open"></i> Study Material</a>
+      </nav>
+      <div class="sidebar-section-label">Account</div>
+      <nav class="sidebar-nav">
+        <a href="profile.html" class="sidebar-link active"><i data-lucide="user-circle"></i> Profile & Settings</a>
+        <a href="../index.html" class="sidebar-link"><i data-lucide="home"></i> Back to Home</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-streak-card">
+          <strong>🔥 <span data-user-streak>0 Days</span> Streak</strong>
+          <p>Update your target exam anytime.</p>
+        </div>
+        <button type="button" class="sidebar-link" style="width:100%;" data-logout-btn><i data-lucide="log-out"></i> Logout</button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Open sidebar"><i data-lucide="menu"></i></button>
+          <div class="page-title-group">
+            <h1>Student Profile</h1>
+            <p>Manage personal details, history, achievements & settings</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="streak-pill"><i data-lucide="flame" style="width:16px;height:16px;"></i><span data-user-streak class="hide-xs">0 Days</span></span>
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+          <div class="notif-wrap">
+            <button type="button" class="icon-btn" id="notifBtn" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="notif-badge hidden" data-notif-badge>0</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+              <div class="notif-head"><strong>Notifications</strong><button type="button" class="btn btn-ghost btn-sm" id="notifMarkAll">Mark all read</button></div>
+              <div class="notif-body" id="notifListBody"></div>
+            </div>
+          </div>
+          <a href="profile.html" class="user-chip"><span class="avatar-circle" data-user-avatar>AS</span><span class="hide-xs" data-user-firstname>Aarav</span></a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- Profile Hero Banner -->
+        <section class="profile-banner">
+          <div class="profile-identity">
+            <div style="position:relative;">
+              <div class="avatar-circle avatar-lg" data-user-avatar>AS</div>
+              <label for="avatarUploadInput" title="Upload photo" style="position:absolute;bottom:0;right:0;width:30px;height:30px;border-radius:50%;background:#08A65A;color:#FFF;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid #FFF;">
+                <i data-lucide="camera" style="width:14px;height:14px;"></i>
+              </label>
+              <input type="file" id="avatarUploadInput" accept="image/*" class="hidden">
+            </div>
+            <div>
+              <h2 data-user-name>Aarav Sharma</h2>
+              <p id="profileBannerEmail">student@examcook.in</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                <span class="badge" style="background:rgba(255,255,255,0.2);color:#FFF;" data-user-exam>SSC CGL</span>
+                <span class="badge" style="background:rgba(8,166,90,0.35);color:#FFF;" id="profileJoinedBadge">Joined Sep 2026</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="mock-tests.html" class="btn btn-white">Take Mock Test</a>
+            <button type="button" class="btn btn-glass" data-logout-btn>Logout</button>
+          </div>
+        </section>
+
+        <!-- Stats Row -->
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Tests</span>
+            <div class="kpi-value" id="profTests">0</div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Average Score</span>
+            <div class="kpi-value text-green" id="profAvgScore">0%</div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">ExamCook Credits</span>
+            <div class="kpi-value text-amber" id="profCredits">0</div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Daily Streak</span>
+            <div class="kpi-value" id="profStreak">0 Days</div>
+          </div>
+        </section>
+
+        <!-- Edit Profile & Account Settings -->
+        <section class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Edit Profile Information</div>
+                <div class="card-subtitle">Saved automatically in LocalStorage</div>
+              </div>
+            </div>
+            <form id="editProfileForm">
+              <div class="grid-2" style="gap:16px;">
+                <div class="form-group">
+                  <label class="form-label" for="profNameInput">Full Name</label>
+                  <input type="text" id="profNameInput" class="input" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profEmailInput">Email Address</label>
+                  <input type="email" id="profEmailInput" class="input" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profExamInput">Target Exam</label>
+                  <select id="profExamInput" class="select">
+                    <option value="SSC CGL">SSC CGL</option>
+                    <option value="SSC CHSL">SSC CHSL</option>
+                    <option value="Banking (IBPS PO)">Banking (IBPS PO)</option>
+                    <option value="Railway (RRB NTPC)">Railway (RRB NTPC)</option>
+                    <option value="UPSC Prelims">UPSC Prelims</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profCityInput">City</label>
+                  <input type="text" id="profCityInput" class="input" placeholder="e.g. New Delhi">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profPhoneInput">Phone Number</label>
+                <input type="tel" id="profPhoneInput" class="input" placeholder="+91 98765 43210">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profBioInput">Short Bio</label>
+                <textarea id="profBioInput" class="textarea" rows="3" placeholder="Tell us about your exam goals..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="save"></i> Save Profile Changes
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Account Settings</div>
+                <div class="card-subtitle">Preferences & test behavior</div>
+              </div>
+            </div>
+
+            <div class="list-stack">
+              <div class="list-item" style="align-items:center;">
+                <div class="list-item-body">
+                  <div class="list-item-title">Dark Mode Theme</div>
+                  <div class="list-item-meta">Easy-on-the-eyes night study interface</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingDarkMode">
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+
+              <div class="list-item" style="align-items:center;">
+                <div class="list-item-body">
+                  <div class="list-item-title">Negative Marking (-0.5)</div>
+                  <div class="list-item-meta">Apply real exam penalty inside mock tests</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingNegMarking">
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+
+              <div class="list-item" style="align-items:center;">
+                <div class="list-item-body">
+                  <div class="list-item-title">Daily Practice Reminders</div>
+                  <div class="list-item-meta">Show daily challenge notification badge</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingDailyReminder">
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+
+              <div class="list-item" style="align-items:center;">
+                <div class="list-item-body">
+                  <div class="list-item-title">Email Performance Alerts</div>
+                  <div class="list-item-meta">Weekly summary digest preference</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingEmailAlerts">
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div>
+                <strong style="font-size:0.86rem;">Reset Demo Progress</strong>
+                <div class="text-muted" style="font-size:0.76rem;">Restore default sample test history</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="resetDemoBtn">Reset Data</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Achievements -->
+        <section class="card mb-3">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Achievements & Badges</div>
+              <div class="card-subtitle">Unlocked automatically as you practice</div>
+            </div>
+            <span class="badge badge-green" id="achievementCountBadge">0/6 Unlocked</span>
+          </div>
+          <div class="grid-3" id="achievementsGrid"></div>
+        </section>
+
+        <!-- Full Test History -->
+        <section class="card" id="history">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Complete Test History</div>
+              <div class="card-subtitle">Every mock test you have submitted</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Test Name</th>
+                  <th>Exam</th>
+                  <th>Date</th>
+                  <th>Score</th>
+                  <th>Accuracy</th>
+                  <th>Time Taken</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="testHistoryBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../script.js"></script>
+  <script>
+    (function () {
+      const Storage = window.ExamCookStorage;
+      const UI = window.ExamCookUI;
+
+      function renderProfile() {
+        const user = Storage.getActiveUser();
+        const stats = Storage.getComputedStats();
+        const state = Storage.getState();
+
+        document.getElementById('profileBannerEmail').textContent = user.email;
+        document.getElementById('profileJoinedBadge').textContent = `Joined ${Storage.formatDate(user.joinedAt || new Date().toISOString())}`;
+
+        document.getElementById('profTests').textContent = stats.totalTests;
+        document.getElementById('profAvgScore').textContent = `${stats.avgScore}%`;
+        document.getElementById('profCredits').textContent = stats.credits;
+        document.getElementById('profStreak').textContent = `${stats.streak} Days`;
+
+        document.getElementById('profNameInput').value = user.name || '';
+        document.getElementById('profEmailInput').value = user.email || '';
+        document.getElementById('profExamInput').value = user.exam || 'SSC CGL';
+        document.getElementById('profCityInput').value = user.city || '';
+        document.getElementById('profPhoneInput').value = user.phone || '';
+        document.getElementById('profBioInput').value = user.bio || '';
+
+        const s = user.settings || {};
+        document.getElementById('settingDarkMode').checked = Storage.getTheme() === 'dark';
+        document.getElementById('settingNegMarking').checked = s.negativeMarking !== false;
+        document.getElementById('settingDailyReminder').checked = s.dailyReminder !== false;
+        document.getElementById('settingEmailAlerts').checked = s.emailAlerts !== false;
+
+        // Achievements
+        const achievements = Storage.getAchievements();
+        const unlockedCount = achievements.filter((a) => a.unlocked).length;
+        document.getElementById('achievementCountBadge').textContent = `${unlockedCount}/${achievements.length} Unlocked`;
+        document.getElementById('achievementsGrid').innerHTML = achievements
+          .map(
+            (a) => `
+            <div class="achievement-card ${a.unlocked ? 'unlocked' : 'locked'}">
+              <div class="icon-box ${a.unlocked ? 'icon-green' : 'icon-navy'}" style="width:44px;height:44px;border-radius:12px;">
+                <i data-lucide="${a.icon}" style="width:20px;height:20px;"></i>
+              </div>
+              <div>
+                <strong style="display:block;font-size:0.9rem;">${UI.escapeHtml(a.title)}</strong>
+                <span class="text-muted" style="font-size:0.78rem;">${UI.escapeHtml(a.desc)}</span>
+              </div>
+            </div>`
+          )
+          .join('');
+
+        // Test History Table
+        const history = [...(state.testHistory || [])].reverse();
+        const tbody = document.getElementById('testHistoryBody');
+        if (!history.length) {
+          tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted" style="padding:24px;">No mock tests completed yet.</td></tr>`;
+        } else {
+          tbody.innerHTML = history
+            .map(
+              (h) => `
+              <tr>
+                <td><strong>${UI.escapeHtml(h.title)}</strong></td>
+                <td><span class="badge badge-navy">${UI.escapeHtml(h.exam)}</span></td>
+                <td>${Storage.formatDate(h.date)}</td>
+                <td><strong>${h.score}/${h.maxScore}</strong> (${h.percentage}%)</td>
+                <td>${h.accuracy}%</td>
+                <td>${Storage.formatDuration(h.durationSec)}</td>
+                <td><span class="badge ${h.percentage >= 75 ? 'badge-green' : h.percentage >= 50 ? 'badge-amber' : 'badge-red'}">${h.percentage >= 75 ? 'Excellent' : h.percentage >= 50 ? 'Passed' : 'Needs Review'}</span></td>
+              </tr>`
+            )
+            .join('');
+        }
+
+        UI.syncUserChrome();
+        UI.refreshIcons();
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderProfile();
+
+        // Avatar upload -> DataURL stored in LocalStorage
+        document.getElementById('avatarUploadInput').addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          if (file.size > 1500000) {
+            UI.toast('Please choose an image smaller than 1.5 MB.', 'warning');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            Storage.updateUserProfile({ avatarData: reader.result });
+            UI.syncUserChrome();
+            UI.toast('Profile photo updated!', 'success');
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // Save Profile Form
+        document.getElementById('editProfileForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('profNameInput').value.trim();
+          const email = document.getElementById('profEmailInput').value.trim().toLowerCase();
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (name.length < 2) {
+            UI.toast('Name must be at least 2 characters.', 'error');
+            return;
+          }
+          if (!emailPattern.test(email)) {
+            UI.toast('Please enter a valid email address.', 'error');
+            return;
+          }
+          const emailInUse = Storage.getUsers().some((account) => account.id !== Storage.getActiveUser().id && account.email.toLowerCase() === email);
+          if (emailInUse) {
+            UI.toast('This email is already used by another account.', 'error');
+            return;
+          }
+          Storage.updateUserProfile({
+            name,
+            email,
+            exam: document.getElementById('profExamInput').value,
+            city: document.getElementById('profCityInput').value.trim(),
+            phone: document.getElementById('profPhoneInput').value.trim(),
+            bio: document.getElementById('profBioInput').value.trim()
+          });
+          renderProfile();
+          UI.renderNotifications();
+          UI.toast('Profile saved successfully!', 'success');
+        });
+
+        // Setting toggles
+        document.getElementById('settingDarkMode').addEventListener('change', (e) => {
+          Storage.setTheme(e.target.checked ? 'dark' : 'light');
+        });
+
+        const saveSettings = () => {
+          const user = Storage.getActiveUser();
+          Storage.updateUserProfile({
+            settings: {
+              ...(user.settings || {}),
+              negativeMarking: document.getElementById('settingNegMarking').checked,
+              dailyReminder: document.getElementById('settingDailyReminder').checked,
+              emailAlerts: document.getElementById('settingEmailAlerts').checked
+            }
+          });
+          UI.toast('Preferences updated', 'info');
+        };
+        document.getElementById('settingNegMarking').addEventListener('change', saveSettings);
+        document.getElementById('settingDailyReminder').addEventListener('change', saveSettings);
+        document.getElementById('settingEmailAlerts').addEventListener('change', saveSettings);
+
+        document.getElementById('resetDemoBtn').addEventListener('click', () => {
+          if (confirm('Reset all learning progress for this account? This cannot be undone.')) {
+            Storage.resetDemoData();
+            renderProfile();
+            UI.renderNotifications();
+            UI.toast('Learning progress has been reset.', 'info');
+          }
+        });
+
+        window.addEventListener('examcook:themechange', () => {
+          document.getElementById('settingDarkMode').checked = Storage.getTheme() === 'dark';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

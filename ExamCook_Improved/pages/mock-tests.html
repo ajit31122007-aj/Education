@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock Tests — ExamCook</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-brand">
+        <a href="../index.html"><img src="../assets/images/logo-white.svg" alt="ExamCook"></a>
+        <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close sidebar"><i data-lucide="x"></i></button>
+      </div>
+      <div class="sidebar-section-label">Overview</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+        <a href="mock-tests.html" class="sidebar-link active"><i data-lucide="file-check-2"></i> Mock Tests <span class="link-pill">10</span></a>
+        <a href="pyq.html" class="sidebar-link"><i data-lucide="history"></i> PYQs</a>
+        <a href="daily-practice.html" class="sidebar-link"><i data-lucide="flame"></i> Daily Practice</a>
+        <a href="study-material.html" class="sidebar-link"><i data-lucide="book-open"></i> Study Material</a>
+      </nav>
+      <div class="sidebar-section-label">Account</div>
+      <nav class="sidebar-nav">
+        <a href="profile.html" class="sidebar-link"><i data-lucide="user-circle"></i> Profile & Settings</a>
+        <a href="../index.html" class="sidebar-link"><i data-lucide="home"></i> Back to Home</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-streak-card">
+          <strong>🔥 <span data-user-streak>0 Days</span> Streak</strong>
+          <p>Earn up to +50 Credits per mock test.</p>
+        </div>
+        <button type="button" class="sidebar-link" style="width:100%;" data-logout-btn><i data-lucide="log-out"></i> Logout</button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Open sidebar"><i data-lucide="menu"></i></button>
+          <div class="page-title-group">
+            <h1>Mock Tests</h1>
+            <p>Timed exam-style sample tests and sectional drills</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="streak-pill"><i data-lucide="flame" style="width:16px;height:16px;"></i><span data-user-streak class="hide-xs">0 Days</span></span>
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+          <div class="notif-wrap">
+            <button type="button" class="icon-btn" id="notifBtn" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="notif-badge hidden" data-notif-badge>0</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+              <div class="notif-head"><strong>Notifications</strong><button type="button" class="btn btn-ghost btn-sm" id="notifMarkAll">Mark all read</button></div>
+              <div class="notif-body" id="notifListBody"></div>
+            </div>
+          </div>
+          <a href="profile.html" class="user-chip"><span class="avatar-circle" data-user-avatar>AS</span><span class="hide-xs" data-user-firstname>Aarav</span></a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- CATALOG VIEW -->
+        <div id="catalogView">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px;">
+            <div class="pill-tabs">
+              <button type="button" class="pill-tab active" data-test-category="All">All Tests</button>
+              <button type="button" class="pill-tab" data-test-category="Comprehensive Sample">Comprehensive Samples</button>
+              <button type="button" class="pill-tab" data-test-category="Sectional">Sectional Tests</button>
+            </div>
+            <span class="text-muted" id="testResultCount" style="font-size:0.86rem;font-weight:600;">10 tests available</span>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input type="search" id="testSearch" class="input" placeholder="Search mock tests by title, exam, or topic...">
+            </div>
+            <select id="testExamFilter" class="select select-auto" aria-label="Filter by exam">
+              <option value="All">All Exams</option>
+              <option value="SSC">SSC</option>
+              <option value="Banking">Banking</option>
+              <option value="Railway">Railway</option>
+              <option value="UPSC">UPSC</option>
+            </select>
+            <select id="testDiffFilter" class="select select-auto" aria-label="Filter by difficulty">
+              <option value="All">All Levels</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+
+          <div class="grid-3" id="mockTestGrid"></div>
+        </div>
+
+        <!-- RESULT VIEW (Displayed after test submission) -->
+        <div id="resultView" class="hidden">
+          <div class="result-hero">
+            <div>
+              <span class="badge" style="background:rgba(255,255,255,0.2);color:#FFFFFF;margin-bottom:10px;">Test Completed</span>
+              <h2 id="resultVerdict">Outstanding Performance!</h2>
+              <p id="resultTestTitle">Sample test result will appear here after submission</p>
+            </div>
+            <div class="result-score-pill">
+              <strong id="resultScoreDisplay">0/0</strong>
+              <span id="resultPctDisplay">0% Score</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Questions</span>
+              <div class="kpi-value" id="resTotal">0</div>
+              <span class="kpi-trend neutral">Attempt summary</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Correct Answers</span>
+              <div class="kpi-value text-green" id="resCorrect">0</div>
+              <span class="kpi-trend up">+2 marks each</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Incorrect Answers</span>
+              <div class="kpi-value text-red" id="resIncorrect">0</div>
+              <span class="kpi-trend neutral">Review explanations below</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Unattempted / Time</span>
+              <div class="kpi-value" style="font-size:1.4rem;"><span id="resUnattempted">0</span> skipped • <span id="resTime">0m</span></div>
+              <span class="kpi-trend up">Accuracy: <strong id="resAccuracy">0%</strong></span>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Subject-wise Performance</div>
+                  <div class="card-subtitle">Correct answers out of total per section</div>
+                </div>
+              </div>
+              <div id="resultSubjectBreakdown"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Accuracy Breakdown</div>
+                  <div class="card-subtitle">Correct vs Incorrect vs Unattempted</div>
+                </div>
+              </div>
+              <div class="chart-container-sm">
+                <canvas id="resultBreakdownChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px;">
+            <button type="button" class="btn btn-primary" id="retakeTestBtn"><i data-lucide="rotate-ccw"></i> Retake Test</button>
+            <button type="button" class="btn btn-outline" id="backToCatalogBtn"><i data-lucide="arrow-left"></i> Back to All Tests</button>
+            <a href="dashboard.html" class="btn btn-navy"><i data-lucide="bar-chart-3"></i> View Dashboard Analytics</a>
+          </div>
+
+          <div class="card">
+            <div class="card-header" style="flex-wrap:wrap;">
+              <div>
+                <div class="card-title">Answer Key & Detailed Solutions</div>
+                <div class="card-subtitle">Learn from every single question</div>
+              </div>
+              <div class="pill-tabs">
+                <button type="button" class="pill-tab active" data-sol-filter="all" style="padding:6px 12px;font-size:0.78rem;">All</button>
+                <button type="button" class="pill-tab" data-sol-filter="correct" style="padding:6px 12px;font-size:0.78rem;">Correct</button>
+                <button type="button" class="pill-tab" data-sol-filter="incorrect" style="padding:6px 12px;font-size:0.78rem;">Incorrect</button>
+                <button type="button" class="pill-tab" data-sol-filter="unattempted" style="padding:6px 12px;font-size:0.78rem;">Unattempted</button>
+              </div>
+            </div>
+            <div id="solutionsList"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- LIVE CBT EXAM INTERFACE (FULL-SCREEN OVERLAY) -->
+  <div class="exam-screen hidden" id="examScreen" role="dialog" aria-label="Mock Test Examination Interface">
+    <div class="exam-header">
+      <div class="exam-title-wrap">
+        <h2 id="examTitle">Sample Mock Test</h2>
+        <p id="examSubtitle">Timed sample questions • +2 / -0.5</p>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="exam-timer" id="examTimer">
+          <i data-lucide="clock" style="width:18px;height:18px;"></i>
+          <span id="examTimerText" role="timer" aria-live="off">18:00</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="openSubmitModalBtn">
+          <i data-lucide="send"></i> Submit Test
+        </button>
+        <button type="button" class="btn btn-glass btn-sm" id="exitExamBtn" title="Exit test">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="exam-body">
+      <!-- Question Pane -->
+      <section class="exam-question-pane">
+        <div class="question-card">
+          <div class="q-meta">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <strong id="qNumberLabel">Question 1 of 20</strong>
+              <span class="badge badge-navy" id="qSubjectBadge">Quantitative Aptitude</span>
+              <span class="badge badge-green" id="qDiffBadge">Easy</span>
+            </div>
+            <span class="text-muted" style="font-size:0.8rem;font-weight:600;">+2 Marks</span>
+          </div>
+
+          <div class="q-text" id="qText" aria-live="polite">Loading question...</div>
+          <div class="options-list" id="qOptionsList"></div>
+
+          <div class="exam-controls">
+            <div class="exam-controls-group">
+              <button type="button" class="btn btn-outline btn-sm" id="markReviewBtn">
+                <i data-lucide="flag"></i> Mark for Review
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearResponseBtn">
+                <i data-lucide="eraser"></i> Clear Response
+              </button>
+            </div>
+            <div class="exam-controls-group">
+              <button type="button" class="btn btn-outline btn-sm" id="prevQuestionBtn">
+                <i data-lucide="arrow-left"></i> Previous
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="nextQuestionBtn">
+                Save & Next <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Question Number Palette -->
+      <aside class="exam-palette-pane">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="font-size:0.98rem;">Question Palette</h3>
+          <span class="badge badge-green" id="paletteProgressText">0/20 Answered</span>
+        </div>
+
+        <div class="palette-legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#08A65A;"></span> Answered (<strong id="statAnswered">0</strong>)</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#7C3AED;"></span> Marked (<strong id="statMarked">0</strong>)</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#D97706;"></span> Ans & Marked</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#FEE2E2;border:1px solid #FCA5A5;"></span> Left (<strong id="statUnattempted">0</strong>)</div>
+        </div>
+
+        <div class="palette-grid" id="paletteGrid"></div>
+
+        <div class="card" style="margin-top:auto;padding:14px;background:var(--surface-alt);">
+          <p class="text-muted" style="font-size:0.78rem;">Your test automatically submits when the countdown hits <strong>00:00</strong>. Click any number above to jump directly.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div class="modal-backdrop" id="submitConfirmModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Submit Mock Test?</h3>
+        <button type="button" class="icon-btn" style="width:34px;height:34px;" data-close-submit aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <p class="text-muted mb-2" style="font-size:0.9rem;">Here’s your current attempt summary before final submission:</p>
+      <div class="test-specs mb-2">
+        <div><strong class="text-green" id="modalAnsCount">0</strong><span>Answered</span></div>
+        <div><strong class="text-red" id="modalUnattCount">0</strong><span>Unattempted</span></div>
+        <div><strong style="color:#7C3AED;" id="modalMarkCount">0</strong><span>Marked</span></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-submit>Keep Solving</button>
+        <button type="button" class="btn btn-primary" id="confirmSubmitBtn">Submit & See Score</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../script.js"></script>
+  <script src="../js/mock-test.js"></script>
+</body>
+</html>

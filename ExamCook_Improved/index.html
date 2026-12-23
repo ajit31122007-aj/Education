@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamCook — Practice smarter. Score higher.</title>
+  <meta name="description" content="Modern online exam preparation platform with timed sample mock tests, PYQ-style practice sets, daily quizzes, study materials, and performance analytics.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="ExamCook Home">
+        <img src="assets/images/logo.svg" alt="ExamCook" class="logo-light">
+        <img src="assets/images/logo-white.svg" alt="ExamCook" class="logo-dark">
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="pages/mock-tests.html" class="nav-link">Mock Tests</a>
+        <a href="pages/pyq.html" class="nav-link">PYQs</a>
+        <a href="pages/daily-practice.html" class="nav-link">Daily Practice</a>
+        <a href="pages/study-material.html" class="nav-link">Study Material</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">
+          <i data-lucide="moon"></i>
+        </button>
+
+        <div class="auth-buttons" id="navAuthArea" style="display:flex;align-items:center;gap:10px;">
+          <a href="pages/login.html" class="btn btn-outline btn-sm">Login</a>
+          <a href="pages/signup.html" class="btn btn-primary btn-sm">Sign Up Free</a>
+        </div>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" class="active">Home</a>
+    <a href="pages/dashboard.html">Student Dashboard</a>
+    <a href="pages/mock-tests.html">Mock Tests</a>
+    <a href="pages/pyq.html">Previous Year Papers</a>
+    <a href="pages/daily-practice.html">Daily Practice</a>
+    <a href="pages/study-material.html">Study Material</a>
+    <a href="pages/profile.html">My Profile</a>
+    <div class="mobile-drawer-actions">
+      <a href="pages/login.html" class="btn btn-outline btn-block">Login</a>
+      <a href="pages/signup.html" class="btn btn-primary btn-block">Sign Up</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">
+            <span class="hero-dot"></span>
+            A focused workspace for competitive exam preparation
+          </span>
+          <h1>Practice smarter.<br><span class="text-green">Score higher.</span></h1>
+          <p class="hero-desc">
+            Prepare for SSC, Banking, Railway, and UPSC-style exams in one workspace. Attempt timed sample tests, practice PYQ-style questions, build a daily routine, and track your own results.
+          </p>
+          <div class="hero-cta">
+            <a href="pages/mock-tests.html" class="btn btn-primary btn-lg">
+              Start Free Mock Test <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="pages/dashboard.html" class="btn btn-outline btn-lg">
+              <i data-lucide="layout-dashboard"></i> Explore Dashboard
+            </a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item">
+              <strong data-count-to="10" data-count-suffix="">10</strong>
+              <span>Built-in Mock Tests</span>
+            </div>
+            <div class="trust-item">
+              <strong data-count-to="25" data-count-suffix="+">25+</strong>
+              <span>Sample MCQs</span>
+            </div>
+            <div class="trust-item">
+              <strong data-count-to="4" data-count-suffix="">4</strong>
+              <span>Exam Categories</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Dashboard Preview Card -->
+        <div class="preview-window">
+          <div class="preview-topbar">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <span>ExamCook Student Dashboard</span>
+            <span class="badge badge-green" style="background:rgba(8,166,90,0.22);color:#4ADE80;">YOUR DATA</span>
+          </div>
+          <div class="preview-body">
+            <div class="preview-stats">
+              <div class="preview-stat">
+                <span>Total Tests</span>
+                <strong id="homePreviewTotalTests">0</strong>
+              </div>
+              <div class="preview-stat">
+                <span>Avg. Score</span>
+                <strong class="text-green" id="homePreviewAverage">0%</strong>
+              </div>
+              <div class="preview-stat">
+                <span>Daily Streak</span>
+                <strong class="text-amber" id="homePreviewStreak">0 Days</strong>
+              </div>
+            </div>
+
+            <div class="preview-chart-box" style="position:relative;">
+              <canvas id="heroPreviewChart"></canvas>
+              <div id="heroPreviewEmpty" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:18px;font-size:0.78rem;color:var(--text-muted);pointer-events:none;">Complete your first mock test to see your score trend.</div>
+            </div>
+
+            <div class="preview-mini-list" id="homePreviewRecentTests">
+              <div class="preview-mini-row">
+                <div>
+                  <strong>No mock attempts yet</strong>
+                  <div class="text-muted" style="font-size:0.74rem;">Your completed tests will appear here.</div>
+                </div>
+                <span class="badge badge-blue">Start</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-floating-badge">
+            <div class="icon-box icon-green" style="width:36px;height:36px;border-radius:10px;">
+              <i data-lucide="trending-up" style="width:18px;height:18px;"></i>
+            </div>
+            <div>
+              <strong style="display:block;font-size:0.84rem;">Progress that is yours</strong>
+              <span class="text-muted" style="font-size:0.72rem;">Updated after each completed test</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Exam Categories -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Popular Exams</span>
+          <h2>Targeted prep for India’s top competitive exams</h2>
+          <p>Explore sample mock tests, PYQ-style practice sets, daily quizzes, and revision notes for your exam goal.</p>
+        </div>
+
+        <div class="grid-4">
+          <a href="pages/mock-tests.html" class="card card-hover category-card">
+            <div class="icon-box icon-green"><i data-lucide="landmark"></i></div>
+            <div>
+              <h3>SSC Exams</h3>
+              <p class="text-muted mt-1" style="font-size:0.88rem;">SSC CGL, CHSL, and MTS-style sample tests with instant explanations.</p>
+            </div>
+            <div class="category-meta">
+              <span>4 Sample Tests</span>
+              <span class="text-green" style="font-weight:700;">Explore →</span>
+            </div>
+          </a>
+
+          <a href="pages/mock-tests.html" class="card card-hover category-card">
+            <div class="icon-box icon-blue"><i data-lucide="building-2"></i></div>
+            <div>
+              <h3>Banking</h3>
+              <p class="text-muted mt-1" style="font-size:0.88rem;">IBPS PO and SBI Clerk-style sample tests and reasoning drills.</p>
+            </div>
+            <div class="category-meta">
+              <span>2 Sample Tests</span>
+              <span class="text-green" style="font-weight:700;">Explore →</span>
+            </div>
+          </a>
+
+          <a href="pages/mock-tests.html" class="card card-hover category-card">
+            <div class="icon-box icon-amber"><i data-lucide="train-front"></i></div>
+            <div>
+              <h3>Railways</h3>
+              <p class="text-muted mt-1" style="font-size:0.88rem;">RRB NTPC and Group D-style CBT samples with timer simulation.</p>
+            </div>
+            <div class="category-meta">
+              <span>2 Sample Tests</span>
+              <span class="text-green" style="font-weight:700;">Explore →</span>
+            </div>
+          </a>
+
+          <a href="pages/mock-tests.html" class="card card-hover category-card">
+            <div class="icon-box icon-purple"><i data-lucide="award"></i></div>
+            <div>
+              <h3>UPSC Prelims</h3>
+              <p class="text-muted mt-1" style="font-size:0.88rem;">General Studies and General Awareness sample question sets.</p>
+            </div>
+            <div class="category-meta">
+              <span>2 Sample Tests</span>
+              <span class="text-green" style="font-weight:700;">Explore →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Why ExamCook</span>
+          <h2>Everything you need to prepare consistently</h2>
+          <p>A focused workspace to practise regularly, review answers, and understand your progress over time.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card card-hover">
+            <div class="icon-box icon-green mb-2"><i data-lucide="timer"></i></div>
+            <h3>Realistic CBT Mock Engine</h3>
+            <p class="text-muted mt-1" style="font-size:0.9rem;">Question palette, countdown timer, mark for review, clear response, auto-submit, and negative marking toggle.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="icon-box icon-navy mb-2"><i data-lucide="bar-chart-3"></i></div>
+            <h3>Deep Performance Analytics</h3>
+            <p class="text-muted mt-1" style="font-size:0.9rem;">Visualize weekly scores, subject-wise accuracy, study time, and score progression with interactive Chart.js graphs.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="icon-box icon-amber mb-2"><i data-lucide="flame"></i></div>
+            <h3>Daily Streaks & Credits</h3>
+            <p class="text-muted mt-1" style="font-size:0.9rem;">Build momentum with bite-sized daily quizzes, instant solution explanations, streak calendars, and credit rewards.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="icon-box icon-blue mb-2"><i data-lucide="file-clock"></i></div>
+            <h3>PYQ-Style Practice Sets</h3>
+            <p class="text-muted mt-1" style="font-size:0.9rem;">Explore SSC, Banking, Railway, and UPSC-style sample questions. Bookmark sets, download short text notes, or practise in timed CBT mode.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="icon-box icon-purple mb-2"><i data-lucide="book-open-check"></i></div>
+            <h3>Crisp Study Material</h3>
+            <p class="text-muted mt-1" style="font-size:0.9rem;">Quick revision sheets, Maths formula cheat sheets, Reasoning tricks, English grammar rules, and GK notes.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="icon-box icon-red mb-2"><i data-lucide="shield-check"></i></div>
+            <h3>Instant Persistence & Dark Mode</h3>
+            <p class="text-muted mt-1" style="font-size:0.9rem;">Your test history, bookmarks, streak, and theme preference stay saved automatically in your browser.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance Insights Banner -->
+    <section class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="insights-banner">
+          <div>
+            <span class="badge" style="background:rgba(255,255,255,0.16);color:#FFFFFF;margin-bottom:14px;">Smart Analytics</span>
+            <h2>See exactly where you win — and where you leak marks</h2>
+            <p>ExamCook turns every mock attempt into clear action items across Quantitative Aptitude, Reasoning, English, and General Awareness.</p>
+            <ul class="insight-list">
+              <li><i data-lucide="check-circle-2"></i> Automatic score & accuracy breakdown after every submission</li>
+              <li><i data-lucide="check-circle-2"></i> Filterable answer key review: Correct, Incorrect & Unattempted</li>
+              <li><i data-lucide="check-circle-2"></i> Study time tracking and weekly momentum trends</li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <a href="pages/dashboard.html" class="btn btn-white btn-lg">Open Analytics Dashboard</a>
+              <a href="pages/daily-practice.html" class="btn btn-glass btn-lg">Try Daily Quiz</a>
+            </div>
+          </div>
+
+          <div class="insights-card">
+            <div class="card-header" style="margin-bottom:14px;">
+              <div>
+                <div class="card-title" style="color:#071B49;">Subject Accuracy Breakdown</div>
+                <div class="card-subtitle" style="color:#566789;">Calculated from your mock tests and daily practice</div>
+              </div>
+              <span class="badge badge-green" id="homeSubjectAverage">— Avg</span>
+            </div>
+            <div id="homeSubjectProgress">
+              <p class="text-muted" style="font-size:0.84rem;line-height:1.6;">Complete a mock test or daily practice question to see your real subject accuracy here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="cta-box">
+          <span class="section-tag">Ready to rank higher?</span>
+          <h2>Start your first ExamCook mock test today</h2>
+          <p class="text-muted" style="max-width:540px;margin:0 auto 24px;">Create your free student account in 30 seconds or jump straight into the live dashboard and practice interface.</p>
+          <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
+            <a href="pages/signup.html" class="btn btn-primary btn-lg">Create Free Account</a>
+            <a href="pages/pyq.html" class="btn btn-outline btn-lg">Browse PYQs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/logo-white.svg" alt="ExamCook" style="height:36px;">
+          <p>Practice smarter. Score higher. Your complete online preparation platform for SSC, Banking, Railways, and UPSC exams.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="pages/dashboard.html">Student Dashboard</a>
+          <a href="pages/mock-tests.html">Mock Tests</a>
+          <a href="pages/pyq.html">Previous Year Papers</a>
+          <a href="pages/daily-practice.html">Daily Practice</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="pages/study-material.html">Study Material</a>
+          <a href="pages/study-material.html">Formula Sheets</a>
+          <a href="pages/profile.html">Achievements</a>
+          <a href="pages/profile.html">Test History</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Account</h4>
+          <a href="pages/login.html">Student Login</a>
+          <a href="pages/signup.html">Create Account</a>
+          <a href="pages/profile.html">Account Settings</a>
+          <a href="mailto:hello@examcook.in">hello@examcook.in</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ExamCook. All rights reserved.</span>
+        <span>Built for competitive exam aspirants • Practice smarter. Score higher.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

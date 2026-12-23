@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 44" fill="none" role="img" aria-label="ExamCook">
+  <defs>
+    <linearGradient id="ecGradW" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10C26C"/>
+      <stop offset="100%" stop-color="#08A65A"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="40" height="40" rx="12" fill="url(#ecGradW)"/>
+  <path d="M12.5 19.5L22 14L31.5 19.5L22 25L12.5 19.5Z" fill="#FFFFFF"/>
+  <path d="M15.8 22.1V27.4C15.8 27.4 18.2 30.2 22 30.2C25.8 30.2 28.2 27.4 28.2 27.4V22.1L22 25.7L15.8 22.1Z" fill="#D5F7E6"/>
+  <path d="M31.5 19.5V26.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="31.5" cy="27.8" r="1.8" fill="#FDE047"/>
+  <text x="52" y="28.5" font-family="Plus Jakarta Sans, Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.03em" fill="#FFFFFF">Exam<tspan fill="#28DC85">Cook</tspan></text>
+</svg>

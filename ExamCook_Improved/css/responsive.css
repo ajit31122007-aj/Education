@@ -1,0 +1,273 @@
+/* ============================================================
+   ExamCook — Responsive Layout Styles
+   Breakpoints: Laptop (1120px), Tablet (960px), Mobile (768px / 480px)
+   ============================================================ */
+
+/* Laptops & Medium Screens */
+@media (max-width: 1120px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .insights-banner {
+    grid-template-columns: 1fr;
+    padding: 36px;
+  }
+
+  .preview-floating-badge {
+    right: 14px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero {
+    padding: 44px 0 64px;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nav-links,
+  .nav-actions .auth-buttons {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  /* Collapsible Sidebar */
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close,
+  .sidebar-toggle {
+    display: inline-flex;
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  /* Auth Split Screen */
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-visual {
+    padding: 32px 24px;
+  }
+
+  .auth-feature-list {
+    display: none;
+  }
+
+  /* Exam Screen */
+  .exam-body {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .exam-question-pane {
+    overflow-y: visible;
+  }
+
+  .exam-palette-pane {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .challenge-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .app-topbar {
+    padding: 0 16px;
+    height: 64px;
+  }
+
+  .app-content {
+    padding: 18px 16px 36px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .kpi-grid,
+  .quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .insights-banner {
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  .cta-box {
+    padding: 28px 20px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .streak-pill span.hide-xs,
+  .user-chip .hide-xs,
+  .page-title-group p {
+    display: none;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .select-auto {
+    width: 100%;
+  }
+
+  .exam-header {
+    padding: 0 14px;
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .exam-question-pane {
+    padding: 14px;
+  }
+
+  .question-card {
+    padding: 18px;
+  }
+
+  .q-text {
+    font-size: 1rem;
+  }
+
+  .exam-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .exam-controls-group {
+    width: 100%;
+  }
+
+  .exam-controls-group .btn {
+    flex: 1;
+  }
+
+  .palette-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .profile-banner {
+    padding: 22px;
+  }
+
+  .profile-identity {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .auth-panel {
+    padding: 20px 16px 36px;
+  }
+
+  .auth-box {
+    padding: 24px;
+  }
+
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .toast {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 2.05rem;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .hero-trust {
+    gap: 10px;
+  }
+
+  .preview-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-floating-badge {
+    position: static;
+    margin: 0 16px 16px;
+  }
+
+  .palette-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .mobile-drawer-actions {
+    flex-direction: column;
+  }
+
+  .streak-week {
+    gap: 4px;
+  }
+}
